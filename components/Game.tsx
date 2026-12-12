@@ -75,6 +75,7 @@ export default function Game() {
       categories={categories}
       usedClues={usedClues}
       onPickClue={pickClue}
+      onHome={() => setView({ screen: "start" })}
       onHowToPlay={() => setView({ screen: "howToPlay" })}
       onFinalJeopardy={() => setView({ screen: "finalJeopardy" })}
     />

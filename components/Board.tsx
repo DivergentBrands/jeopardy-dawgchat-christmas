@@ -5,6 +5,7 @@ interface BoardProps {
   categories: Category[];
   usedClues: Set<string>;
   onPickClue: (categoryIndex: number, clueIndex: number) => void;
+  onHome: () => void;
   onHowToPlay: () => void;
   onFinalJeopardy: () => void;
 }
@@ -18,6 +19,7 @@ export default function Board({
   categories,
   usedClues,
   onPickClue,
+  onHome,
   onHowToPlay,
   onFinalJeopardy,
 }: BoardProps) {
@@ -30,12 +32,21 @@ export default function Board({
           </h1>
           <BowIcon className="w-8 h-8 sm:w-10 sm:h-10 hidden sm:block" color="#8B1E3F" />
         </div>
-        <button
-          onClick={onHowToPlay}
-          className="bg-deep-green hover:bg-deep-green-dark transition-colors text-white font-sans font-bold text-sm sm:text-base rounded-full px-5 sm:px-6 py-2.5 sm:py-3 shadow-sm whitespace-nowrap"
-        >
-          How to play
-        </button>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            onClick={onHome}
+            aria-label="Back to home"
+            className="border border-maroon/30 text-maroon/70 hover:bg-maroon/10 transition-colors font-sans font-bold text-sm sm:text-base rounded-full px-4 sm:px-5 py-2.5 sm:py-3 whitespace-nowrap"
+          >
+            Home
+          </button>
+          <button
+            onClick={onHowToPlay}
+            className="bg-deep-green hover:bg-deep-green-dark transition-colors text-white font-sans font-bold text-sm sm:text-base rounded-full px-5 sm:px-6 py-2.5 sm:py-3 shadow-sm whitespace-nowrap"
+          >
+            How to play
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 sm:gap-4">

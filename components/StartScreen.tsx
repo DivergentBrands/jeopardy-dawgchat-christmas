@@ -1,3 +1,4 @@
+import Image from "next/image";
 import BowIcon from "./BowIcon";
 
 interface StartScreenProps {
@@ -25,12 +26,15 @@ export default function StartScreen({ onStart }: StartScreenProps) {
         </button>
         <div className="w-full max-w-md border-t border-maroon/20 mt-14" />
       </div>
-      <div className="flex-1 min-h-[280px] md:min-h-screen bg-gradient-to-br from-deep-green via-deep-green-dark to-maroon-dark relative overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center p-10">
-          <p className="font-serif text-cream/70 text-xl sm:text-2xl text-center italic">
-            (drop in your favorite party photo here)
-          </p>
-        </div>
+      <div className="flex-1 min-h-[280px] md:min-h-screen relative overflow-hidden">
+        <Image
+          src="/homepage-image.jpg"
+          alt="Girls' Night party photo"
+          fill
+          priority
+          className="object-cover"
+          sizes="(min-width: 768px) 50vw, 100vw"
+        />
       </div>
     </div>
   );
