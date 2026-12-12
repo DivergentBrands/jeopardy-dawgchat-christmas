@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fbe1e8;
+  --foreground: #4a1626;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* ---------- 3D flip card ---------- */
+
+.flip-scene {
+  perspective: 1800px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.flip-face-front {
+  z-index: 2;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Prevent interaction with whichever face is rotated away, belt-and-suspenders
+   on top of backface-visibility (helps a little with older WebKit quirks). */
+.flip-card:not(.is-flipped) .flip-face-back {
+  pointer-events: none;
+}
+.flip-card.is-flipped .flip-face-front {
+  pointer-events: none;
+}
+
+.clue-text {
+  font-size: clamp(1.5rem, 3.4vw, 3rem);
+  line-height: 1.25;
+}
+
+.answer-text {
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  line-height: 1.2;
+}
