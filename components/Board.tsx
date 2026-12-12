@@ -54,15 +54,18 @@ export default function Board({
               return (
                 <button
                   key={key}
-                  disabled={used}
                   onClick={() => onPickClue(categoryIndex, clueIndex)}
-                  className={`rounded-xl py-3 sm:py-4 font-serif font-extrabold text-xl sm:text-2xl md:text-3xl transition-opacity ${
-                    used
-                      ? "bg-cream/40 text-maroon/30 cursor-default"
-                      : "bg-cream text-maroon hover:bg-cream/80 cursor-pointer"
-                  }`}
+                  className="relative bg-cream text-maroon hover:bg-cream/80 cursor-pointer rounded-xl py-3 sm:py-4 font-serif font-extrabold text-xl sm:text-2xl md:text-3xl transition-colors"
                 >
                   {clue.value}
+                  {used && (
+                    <span
+                      className="absolute -top-2 -right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-600 text-white text-sm sm:text-base font-sans font-extrabold flex items-center justify-center shadow pointer-events-none"
+                      aria-hidden="true"
+                    >
+                      &#10005;
+                    </span>
+                  )}
                 </button>
               );
             })}
